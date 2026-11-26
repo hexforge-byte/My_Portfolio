@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Manjul Tiwari | Aspiring Front-End Developer</title>
+<meta name="description" content="Portfolio of Manjul Tiwari, a first-year ECE student at MANIT Bhopal learning front-end development.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#12161c; --surface:#1a2029; --line:#2b3441;
+  --text:#e8e4da; --muted:#9ba4b1;
+  --sky:#86b7d8; --amber:#e3ac6c;
+  --head:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Newsreader",Georgia,"Times New Roman",serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:5rem;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font:1.125rem/1.7 var(--body)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--sky);outline-offset:3px;border-radius:4px}
+.wrap{width:min(100% - 2.5rem,62rem);margin-inline:auto}
+h1,h2,h3{font-family:var(--head);line-height:1.1;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(1.8rem,4vw,2.5rem);margin-bottom:1.5rem}
+p{margin:0 0 1rem;max-width:62ch}
+section{padding:5rem 0}
+
+/* header */
+header{position:sticky;top:0;z-index:5;background:rgba(18,22,28,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;justify-content:space-between;align-items:center;height:4rem}
+.logo{font:700 1.1rem var(--head);text-decoration:none}
+.nav ul{display:flex;gap:1.5rem;list-style:none;margin:0;padding:0;font-size:1rem}
+.nav a{text-decoration:none;color:var(--muted);transition:color .2s}
+.nav a:hover{color:var(--text)}
+
+/* hero */
+.hero{padding:6rem 0 4rem}
+.hero h1{font-size:clamp(3rem,10vw,6.5rem);font-weight:800;max-width:11ch}
+.hero .role{font:500 clamp(1.1rem,2.5vw,1.4rem) var(--head);color:var(--sky);margin:1.5rem 0 1rem}
+.hero p{color:var(--muted)}
+.cta{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem}
+.btn{font:700 1rem var(--head);padding:.8rem 1.4rem;border-radius:.5rem;border:1px solid var(--line);background:none;color:var(--text);text-decoration:none;cursor:pointer;transition:transform .15s,border-color .2s}
+.btn:hover{border-color:var(--sky);transform:translateY(-2px)}
+.btn.primary{background:var(--sky);color:#0f1419;border-color:var(--sky)}
+.hello{animation:rise .9s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* about */
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:3rem;align-items:start}
+.facts{background:var(--surface);border:1px solid var(--line);border-radius:.75rem;padding:1.5rem;margin:0}
+.facts div+div{margin-top:1rem;padding-top:1rem;border-top:1px solid var(--line)}
+.facts dt{font:600 .9rem var(--head);color:var(--muted)}
+.facts dd{margin:0}
+
+/* skills */
+.skill{border-top:1px solid var(--line)}
+.skill:last-child{border-bottom:1px solid var(--line)}
+.skill button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:7rem 1fr auto;gap:1.25rem;align-items:center;padding:1.25rem .25rem;cursor:pointer}
+.skill button:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.skill .name{font:700 1.3rem var(--head)}
+.steps{display:flex;gap:.35rem}
+.steps i{flex:1;height:.55rem;border-radius:99px;background:var(--line);transition:background .4s}
+.skill.show .steps i.on{background:var(--c)}
+.skill .state{color:var(--muted);font-size:.95rem;min-width:5.5rem;text-align:right}
+.detail{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+.skill.open .detail{grid-template-rows:1fr}
+.detail>div{overflow:hidden}
+.detail p{color:var(--muted);padding:0 .25rem 1.25rem;margin:0}
+
+/* projects */
+.filters{display:flex;gap:.5rem;margin-bottom:1.5rem;flex-wrap:wrap}
+.chip{font:600 .95rem var(--head);padding:.4rem 1rem;border-radius:99px;border:1px solid var(--line);background:none;color:var(--muted);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.25rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:.75rem;padding:1.5rem;display:flex;flex-direction:column;gap:.75rem}
+.card h3{font-size:1.25rem}
+.card p{color:var(--muted);font-size:1rem;margin:0;flex:1}
+.card small{font:500 .9rem var(--head);color:var(--muted)}
+.tag{align-self:flex-start;font:600 .85rem var(--head);padding:.2rem .7rem;border-radius:99px;border:1px solid var(--c);color:var(--c)}
+.card[hidden]{display:none}
+
+/* writing + contact */
+.quote{border-left:3px solid var(--amber);padding-left:1.25rem;font-style:italic;color:var(--muted);max-width:50ch}
+.contact .mail{font:700 clamp(1.3rem,4.5vw,2.6rem) var(--head);word-break:break-all;text-decoration:none;border-bottom:2px solid var(--sky)}
+.status{margin-left:.75rem;color:var(--sky);font-size:1rem}
+footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--muted);font-size:1rem}
+
+@media (max-width:700px){
+  .about{grid-template-columns:1fr}
+  .nav ul{gap:1rem;font-size:.95rem}
+  .skill button{grid-template-columns:1fr auto;row-gap:.6rem}
+  .skill .steps{grid-column:1/-1;order:3}
+  section{padding:3.5rem 0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">Manjul Tiwari</a>
+    <nav aria-label="Main"><ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hello">
+      <h1>Manjul Tiwari</h1>
+      <p class="role">Aspiring front-end developer</p>
+      <p>I’m a first-year electronics student who likes building things on the web and writing about them. Right now I’m learning JavaScript, and I’m looking for an internship by the end of my second or third year.</p>
+      <div class="cta">
+        <a class="btn primary" href="#projects">See what I’m building</a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about">
+      <div>
+        <h2>About me</h2>
+        <p>I study Electronics and Communication Engineering at MANIT Bhopal. I came to coding through curiosity about how a page goes from a blank file to something people can use, and I stayed because I enjoy the small wins: a layout finally lining up, a bug finally making sense.</p>
+        <p>I also write. Content writing taught me to explain ideas plainly, which I now try to bring into how I name things, structure pages and comment my code.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>Studying</dt><dd>B.Tech, ECE, first year</dd></div>
+        <div><dt>College</dt><dd>MANIT Bhopal</dd></div>
+        <div><dt>Learning now</dt><dd>JavaScript</dd></div>
+        <div><dt>Looking for</dt><dd>An internship by 2nd or 3rd year</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <h2>Where my skills stand</h2>
+      <p style="color:var(--muted)">An honest snapshot. Select a row to see what I can do at each level.</p>
+      <div id="skillList"></div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <h2>Projects</h2>
+      <p style="color:var(--muted)">I’m early in my journey, so this list shows what’s done and what I’m building next.</p>
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button class="chip" data-f="all" aria-pressed="true">All</button>
+        <button class="chip" data-f="done" aria-pressed="false">Finished</button>
+        <button class="chip" data-f="wip" aria-pressed="false">In progress</button>
+      </div>
+      <div class="projects" id="projectList"></div>
+    </div>
+  </section>
+
+  <section id="writing">
+    <div class="wrap">
+      <h2>Writing</h2>
+      <p class="quote">Clear writing and clear code share a goal: the next person shouldn’t have to guess what you meant.</p>
+      <p style="margin-top:1.25rem;color:var(--muted)">I’m collecting my content writing samples and will link them here soon.</p>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2>Let’s talk</h2>
+      <p>If you have an opportunity, feedback on my work, or advice for a beginner, I’d like to hear it.</p>
+      <p><a class="mail" href="mailto:tiwarimanjul96@gmail.com">tiwarimanjul96@gmail.com</a></p>
+      <div class="cta">
+        <button class="btn" id="copyBtn" type="button">Copy email address</button>
+        <span class="status" id="copyStatus" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="year">2026</span> Manjul Tiwari. Written in HTML, CSS and a little JavaScript.</div>
+</footer>
+
+<script>
+"use strict";
+
+const skills = [
+  { name: "HTML", level: 4, state: "Comfortable", color: "var(--sky)",
+    text: "I write semantic markup with proper headings, landmarks, forms and accessible labels." },
+  { name: "CSS", level: 4, state: "Comfortable", color: "var(--sky)",
+    text: "I build responsive layouts with Flexbox and Grid, and style with custom properties for consistent design." },
+  { name: "JavaScript", level: 2, state: "Learning", color: "var(--amber)",
+    text: "I’m working through DOM manipulation and events. This page’s skill list, filters and copy button are my practice." }
+];
+
+const projects = [
+  { title: "This portfolio", status: "done", tech: "HTML, CSS, JavaScript",
+    text: "My first complete site, built to show where I am right now and to grow with me." },
+  { title: "To-do list", status: "wip", tech: "HTML, CSS, JavaScript",
+    text: "A small task manager to practise DOM events and keeping state in the page." },
+  { title: "Unit converter", status: "wip", tech: "HTML, CSS, JavaScript",
+    text: "A converter for length, weight and temperature, using what I learn about functions and input handling." }
+];
+
+const labels = { done: "Finished", wip: "In progress" };
+const colors = { done: "var(--sky)", wip: "var(--amber)" };
+
+/* Build the skill rows */
+const skillList = document.getElementById("skillList");
+skills.forEach((s, i) => {
+  const row = document.createElement("div");
+  row.className = "skill";
+  row.style.setProperty("--c", s.color);
+  const steps = Array.from({ length: 5 }, (_, n) => `<i class="${n < s.level ? "on" : ""}"></i>`).join("");
+  row.innerHTML = `
+    <button type="button" aria-expanded="false" aria-controls="d${i}">
+      <span class="name">${s.name}</span>
+      <span class="steps" aria-label="${s.level} out of 5">${steps}</span>
+      <span class="state">${s.state}</span>
+    </button>
+    <div class="detail" id="d${i}"><div><p>${s.text}</p></div></div>`;
+  const btn = row.querySelector("button");
+  btn.addEventListener("click", () => {
+    const open = row.classList.toggle("open");
+    btn.setAttribute("aria-expanded", open);
+  });
+  skillList.append(row);
+});
+
+/* Fill the meters once, when the section scrolls into view */
+const reveal = new IntersectionObserver((entries, obs) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      skillList.querySelectorAll(".skill").forEach((r, n) => setTimeout(() => r.classList.add("show"), n * 200));
+      obs.disconnect();
+    }
+  });
+}, { threshold: 0.4 });
+reveal.observe(skillList);
+
+/* Build the project cards */
+const projectList = document.getElementById("projectList");
+projects.forEach(p => {
+  const card = document.createElement("article");
+  card.className = "card";
+  card.dataset.status = p.status;
+  card.innerHTML = `
+    <span class="tag" style="--c:${colors[p.status]}">${labels[p.status]}</span>
+    <h3>${p.title}</h3><p>${p.text}</p><small>${p.tech}</small>`;
+  projectList.append(card);
+});
+
+/* Project filter */
+const chips = document.querySelectorAll(".chip");
+chips.forEach(chip => chip.addEventListener("click", () => {
+  chips.forEach(c => c.setAttribute("aria-pressed", c === chip));
+  projectList.querySelectorAll(".card").forEach(card => {
+    card.hidden = chip.dataset.f !== "all" && card.dataset.status !== chip.dataset.f;
+  });
+}));
+
+/* Copy email */
+const copyBtn = document.getElementById("copyBtn");
+const copyStatus = document.getElementById("copyStatus");
+copyBtn.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText("tiwarimanjul96@gmail.com");
+    copyStatus.textContent = "Email copied.";
+  } catch {
+    copyStatus.textContent = "Couldn’t copy. Select the address above instead.";
+  }
+  setTimeout(() => (copyStatus.textContent = ""), 3000);
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
